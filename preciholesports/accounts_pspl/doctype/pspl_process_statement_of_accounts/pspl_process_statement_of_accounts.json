@@ -7,6 +7,10 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "statement_type_section",
+  "party_type",
+  "column_break_stype",
+  "report",
   "general_ledger_filters_section",
   "from_date",
   "company",
@@ -15,12 +19,17 @@
   "cost_center",
   "column_break_l3fj6",
   "to_date",
+  "posting_date",
+  "ageing_based_on",
   "finance_book",
   "currency",
   "project",
   "suppliers_section",
   "supplier_group",
-  "fetch_suppliers",
+  "customer_group",
+  "fetch_supplier",
+  "fetch_parties",
+  "parties",
   "suppliers",
   "preferences",
   "orientation",
@@ -37,14 +46,43 @@
  ],
  "fields": [
   {
-   "fieldname": "general_ledger_filters_section",
+   "fieldname": "statement_type_section",
    "fieldtype": "Section Break",
-   "label": "General Ledger Filters"
+   "label": "Statement Type"
   },
   {
+   "default": "Supplier",
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Party Type",
+   "options": "Supplier\nCustomer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_stype",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "General Ledger",
+   "fieldname": "report",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Report",
+   "options": "General Ledger\nAccounts Payable\nAccounts Receivable",
+   "reqd": 1
+  },
+  {
+   "fieldname": "general_ledger_filters_section",
+   "fieldtype": "Section Break",
+   "label": "Filters"
+  },
+  {
+   "depends_on": "eval:doc.report=='General Ledger'",
    "fieldname": "from_date",
    "fieldtype": "Date",
-   "label": "From Date"
+   "label": "From Date",
+   "mandatory_depends_on": "eval:doc.report=='General Ledger'"
   },
   {
    "fieldname": "company",
@@ -62,6 +100,7 @@
   },
   {
    "default": "Group by Voucher (Consolidated)",
+   "depends_on": "eval:doc.report=='General Ledger'",
    "fieldname": "group_by",
    "fieldtype": "Select",
    "label": "Group By",
@@ -78,9 +117,26 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.report=='General Ledger'",
    "fieldname": "to_date",
    "fieldtype": "Date",
-   "label": "To Date"
+   "label": "To Date",
+   "mandatory_depends_on": "eval:doc.report=='General Ledger'"
+  },
+  {
+   "depends_on": "eval:doc.report!='General Ledger'",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "As On Date",
+   "mandatory_depends_on": "eval:doc.report!='General Ledger'"
+  },
+  {
+   "default": "Due Date",
+   "depends_on": "eval:doc.report!='General Ledger'",
+   "fieldname": "ageing_based_on",
+   "fieldtype": "Select",
+   "label": "Ageing Based On",
+   "options": "Due Date\nPosting Date"
   },
   {
    "fieldname": "finance_book",
@@ -104,25 +160,39 @@
   {
    "fieldname": "suppliers_section",
    "fieldtype": "Section Break",
-   "label": "Suppliers"
+   "label": "Parties"
   },
   {
+   "depends_on": "eval:doc.party_type=='Supplier'",
    "fieldname": "supplier_group",
    "fieldtype": "Link",
    "label": "Select Suppliers By Group",
    "options": "Supplier Group"
   },
   {
-   "fieldname": "fetch_suppliers",
+   "depends_on": "eval:doc.party_type=='Customer'",
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Select Customers By Group",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "fetch_parties",
    "fieldtype": "Button",
-   "label": "Fetch Suppliers"
+   "label": "Fetch Parties"
+  },
+  {
+   "fieldname": "parties",
+   "fieldtype": "Table",
+   "label": "Parties",
+   "options": "PSPL Statement Party"
   },
   {
    "fieldname": "suppliers",
    "fieldtype": "Table",
-   "label": "suppliers",
-   "options": "Process Statement Of Accounts Supplier",
-   "reqd": 1
+   "hidden": 1,
+   "label": "Suppliers (Old)",
+   "options": "Process Statement Of Accounts Supplier"
   },
   {
    "fieldname": "preferences",
@@ -189,7 +259,7 @@
   }
  ],
  "links": [],
- "modified": "2023-03-12 14:00:22.377108",
+ "modified": "2026-11-30 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Accounts PSPL",
  "name": "PSPL Process Statement Of Accounts",

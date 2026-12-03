@@ -1,0 +1,25 @@
+{
+ "actions": [],
+ "creation": "2026-11-30 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["party_type", "party", "party_name", "primary_email"],
+ "fields": [
+  {"fieldname": "party_type", "fieldtype": "Link", "hidden": 1, "label": "Party Type", "options": "DocType", "read_only": 1},
+  {"fieldname": "party", "fieldtype": "Dynamic Link", "in_list_view": 1, "label": "Party", "options": "party_type", "reqd": 1},
+  {"fieldname": "party_name", "fieldtype": "Data", "in_list_view": 1, "label": "Party Name", "read_only": 1},
+  {"fieldname": "primary_email", "fieldtype": "Data", "in_list_view": 1, "label": "Primary Contact Email", "options": "Email", "read_only": 1, "reqd": 1}
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-30 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts PSPL",
+ "name": "PSPL Statement Party",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
