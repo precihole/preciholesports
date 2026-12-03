@@ -1,0 +1,81 @@
+<div class="page-break">
+	<div id="header-html" class="hidden-pdf">
+		{% if letter_head and letter_head.content %}
+		<div class="letter-head text-center">{{ letter_head.content }}</div>
+		<hr style="height: 2px; border-width: 0; color: black; background-color: black;">
+		{% endif %}
+	</div>
+	<div id="footer-html" class="visible-pdf">
+		{% if letter_head and letter_head.footer %}
+		<div class="letter-head-footer">
+			<hr style="border-width: 0; color: black; background-color: black; padding-bottom: 2px;">
+			{{ letter_head.footer }}
+		</div>
+		{% endif %}
+	</div>
+
+	{% set is_ar = report_title == "Accounts Receivable" %}
+	{% set note_label = _("Credit Note") if is_ar else _("Debit Note") %}
+
+	<h2 class="text-center">{{ _("STATEMENTS OF ACCOUNTS") }}</h2>
+	<div>
+		<h5 style="float: left;">{{ _(party_label) }}: <b>{{ party_name }}</b></h5>
+		<h5 style="float: right;">
+			{{ _("Date: ") }}<b>{{ frappe.format(filters.report_date, 'Date') }}</b>
+		</h5>
+	</div>
+	<br>
+
+	<table class="table table-bordered">
+		<thead>
+			<tr>
+				<th style="width: 10%">{{ _("Date") }}</th>
+				<th style="width: 6%; text-align: right">{{ _("Age (Days)") }}</th>
+				<th style="width: 18%">{{ _("Reference") }}</th>
+				<th style="width: 22%">{{ _("Remarks") }}</th>
+				<th style="width: 11%; text-align: right">{{ _("Invoiced Amount") }}</th>
+				<th style="width: 11%; text-align: right">{{ _("Paid Amount") }}</th>
+				<th style="width: 11%; text-align: right">{{ note_label }}</th>
+				<th style="width: 11%; text-align: right">{{ _("Outstanding Amount") }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for row in data %}
+			{% set row_currency = row.currency or currency %}
+			<tr>
+				<td>{{ frappe.format(row.posting_date, 'Date') }}</td>
+				<td style="text-align: right">{{ row.age if row.age is not none else "" }}</td>
+				<td>
+					{{ _(row.voucher_type) }}<br>
+					{{ row.voucher_no }}
+					{% if row.get(reference_field) %}
+					<br><small>{{ _(reference_label) }}: {{ row.get(reference_field) }}</small>
+					{% endif %}
+				</td>
+				<td>{{ row.remarks or "" }}</td>
+				<td style="text-align: right">{{ frappe.utils.fmt_money(row.invoiced, currency=row_currency) }}</td>
+				<td style="text-align: right">{{ frappe.utils.fmt_money(row.paid, currency=row_currency) }}</td>
+				<td style="text-align: right">{{ frappe.utils.fmt_money(row.credit_note, currency=row_currency) }}</td>
+				<td style="text-align: right">{{ frappe.utils.fmt_money(row.outstanding, currency=row_currency) }}</td>
+			</tr>
+			{% endfor %}
+			<tr>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td style="text-align: right"><b>{{ _("Total") }}</b></td>
+				<td style="text-align: right"><b>{{ frappe.utils.fmt_money(totals.invoiced, currency=currency) }}</b></td>
+				<td style="text-align: right"><b>{{ frappe.utils.fmt_money(totals.paid, currency=currency) }}</b></td>
+				<td style="text-align: right"><b>{{ frappe.utils.fmt_money(totals.credit_note, currency=currency) }}</b></td>
+				<td style="text-align: right"><b>{{ frappe.utils.fmt_money(totals.outstanding, currency=currency) }}</b></td>
+			</tr>
+		</tbody>
+	</table>
+	<br>
+
+	{% if terms_and_conditions %}
+	<div>{{ terms_and_conditions }}</div>
+	{% endif %}
+
+	<p class="text-right text-muted">{{ _("Printed On ") }}{{ frappe.utils.now() }}</p>
+</div>
