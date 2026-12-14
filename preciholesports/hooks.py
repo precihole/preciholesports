@@ -190,3 +190,4 @@ app_license = "MIT"
 # auth_hooks = [
 #	"preciholesports.auth.validate"
 # ]
+required_apps = ["erpnext"]
