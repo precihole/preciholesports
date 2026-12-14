@@ -1,12 +1,7 @@
 import frappe
+from erpnext.accounts.report.general_ledger.general_ledger import execute as get_soa
 
 from .base import StatementGenerator
-
-# the form stores the old "Group by ..." labels; the GL report now reads categorize_by
-CATEGORIZE_BY = {
-	"Group by Voucher": "Categorize by Voucher",
-	"Group by Voucher (Consolidated)": "Categorize by Voucher (Consolidated)",
-}
 
 
 class GLStatement(StatementGenerator):
@@ -29,7 +24,6 @@ class GLStatement(StatementGenerator):
 				"party": [self.entry.party],
 				"presentation_currency": doc.currency,
 				"group_by": doc.group_by,
-				"categorize_by": CATEGORIZE_BY.get(doc.group_by),
 				"currency": doc.currency,
 				"cost_center": [cc.cost_center_name for cc in doc.cost_center],
 				"project": [p.project_name for p in doc.project],
@@ -40,8 +34,6 @@ class GLStatement(StatementGenerator):
 		)
 
 	def get_data(self, filters):
-		from erpnext.accounts.report.general_ledger.general_ledger import execute as get_soa
-
 		col, res = get_soa(filters)
 
 		for x in [0, -2, -1]:
