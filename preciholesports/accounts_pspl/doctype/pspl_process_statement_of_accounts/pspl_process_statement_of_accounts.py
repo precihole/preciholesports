@@ -12,6 +12,8 @@ from frappe.utils.pdf import get_pdf
 
 from preciholesports.accounts_pspl.statement.registry import get_generator
 
+PAGE_BREAK = '<div style="page-break-before: always;"></div>'
+
 VALID_REPORTS = {
 	"Supplier": ("General Ledger", "Accounts Payable"),
 	"Customer": ("General Ledger", "Accounts Receivable"),
@@ -74,7 +76,7 @@ def get_report_pdf(doc, consolidated=True):
 	if not statement_dict:
 		return False
 	elif consolidated:
-		result = "".join(statement_dict.values())
+		result = PAGE_BREAK.join(statement_dict.values())
 		return get_pdf(result, {"orientation": doc.orientation})
 	else:
 		for party, statement_html in statement_dict.items():
