@@ -1,5 +1,3 @@
-cd ~/frappe-bench
-./env/bin/pip install -e apps/preciholesports[project]
 name = "preciholesports"
 authors = [
     { name = "Precihole Sports Pvt. Ltd.", email = "vishesh.y@preciholesports.com" }
