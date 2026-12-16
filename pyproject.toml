@@ -1,0 +1,21 @@
+cd ~/frappe-bench
+./env/bin/pip install -e apps/preciholesports[project]
+name = "preciholesports"
+authors = [
+    { name = "Precihole Sports Pvt. Ltd.", email = "vishesh.y@preciholesports.com" }
+]
+description = "Precihole Sports customizations"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # frappe and erpnext are installed by bench, don't list them here
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<16.0.0"
+erpnext = ">=15.0.0,<16.0.0"

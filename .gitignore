@@ -4,4 +4,4 @@
 *.swp
 tags
 preciholesports/docs/current
-node_modules/
+node_modules/*.egg-info
